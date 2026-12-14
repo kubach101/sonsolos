@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Losowanie</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Losowanie</h1>
+    <form id="form" class="controls" novalidate>
+      <label>Od <input id="min" type="number" min="0" max="99" step="1" value="1" inputmode="numeric"></label>
+      <label>Do <input id="max" type="number" min="0" max="99" step="1" value="99" inputmode="numeric"></label>
+      <button type="submit" id="draw">Losuj</button>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section class="result" aria-live="polite">
+      <div id="number" class="number">?</div>
+      <img id="meme" class="meme" alt="" hidden>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

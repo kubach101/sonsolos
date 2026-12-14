@@ -1,0 +1,11 @@
+/* Skeleton styles only - real design comes next. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f4f4; color: #222; }
+.app { max-width: 640px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+.controls { display: flex; gap: 12px; justify-content: center; align-items: end; flex-wrap: wrap; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+input { width: 90px; padding: 8px; font-size: 18px; text-align: center; }
+button { padding: 10px 24px; font-size: 18px; cursor: pointer; }
+.error { color: #b00020; }
+.number { font-size: 120px; font-weight: 700; margin: 24px 0 8px; }
+.meme { max-width: 100%; max-height: 50vh; border-radius: 8px; }
