@@ -1,5 +1,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
+  const BANNED = 3; // number blocked by the toggle
   const MAX_ALLOWED = 99; // unsigned, at most 2 digits
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let memes = [];
@@ -71,13 +72,16 @@
       return showError(`Podaj liczby całkowite od 0 do ${MAX_ALLOWED}.`);
     }
     if (min > max) return showError('"Od" nie może być większe niż "Do".');
+    const pool = [];
+    for (let k = min; k <= max; k++) if (!($('ban').checked && k === BANNED)) pool.push(k);
+    if (!pool.length) return showError('W tym zakresie nie ma żadnej liczby do wylosowania.');
     showError('');
 
     busy = true;
     $('draw').disabled = true;
     $('polaroid').hidden = true;
 
-    const n = randInt(min, max);
+    const n = pool[randInt(0, pool.length - 1)];
     await Promise.all([
       spin(drums[0], n >= 10 ? String(Math.floor(n / 10)) : ''),
       spin(drums[1], String(n % 10)),

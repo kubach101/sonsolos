@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>¡Sorteo! Losowanie</title>
+  <title>Sonsolos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rye&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
@@ -12,14 +12,15 @@
 <body>
   <div class="bunting" aria-hidden="true"></div>
   <main class="app">
-    <h1>¡Sorteo!</h1>
+    <h1>Sonsolos</h1>
     <p class="subtitle">Losowanie</p>
 
     <section class="card">
       <form id="form" class="controls" novalidate>
         <label>Od <input id="min" type="number" min="0" max="99" step="1" value="1" inputmode="numeric"></label>
         <label>Do <input id="max" type="number" min="0" max="99" step="1" value="99" inputmode="numeric"></label>
-        <button type="submit" id="draw">¡Losuj!</button>
+        <label class="switch"><input id="ban" type="checkbox" role="switch" aria-label="Wyklucz liczbę 3"><span class="slider" aria-hidden="true"></span></label>
+        <button type="submit" id="draw">Losuj</button>
       </form>
       <p id="error" class="error" role="alert" hidden></p>
 
